@@ -1,0 +1,5 @@
+# sample_name<TAB> run accessions (comma-separated; runs are merged per sample)
+untreated3	SRR031714,SRR031715
+untreated4	SRR031716,SRR031717
+treated1	SRR031724,SRR031725
+treated2	SRR031726,SRR031727
