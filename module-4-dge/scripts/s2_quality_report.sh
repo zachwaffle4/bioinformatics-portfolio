@@ -24,7 +24,10 @@ MULTIQC_DIR="${3:-multiqc_report}"
 CONDA_ENV="${CONDA_ENV:-/courses/BIOL2406.202710/shared/multiqc_env}"
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 
-[[ -d "$FASTQ_DIR" ]] || { echo "FASTQ dir not found: $FASTQ_DIR" >&2; exit 1; }
+[[ -d "$FASTQ_DIR" ]] || {
+  echo "FASTQ dir not found: $FASTQ_DIR" >&2
+  exit 1
+}
 
 module purge
 module load fastqc/0.12.1 anaconda3/2024.06
@@ -35,7 +38,10 @@ mkdir -p "$FASTQC_DIR"
 # Collect FASTQ files (fail early if there are none)
 mapfile -d '' FILES < <(find "$FASTQ_DIR" -maxdepth 1 -type f \
   \( -name '*.fastq' -o -name '*.fq' -o -name '*.fastq.gz' -o -name '*.fq.gz' \) -print0)
-(( ${#FILES[@]} > 0 )) || { echo "No FASTQ files found in $FASTQ_DIR" >&2; exit 1; }
+((${#FILES[@]} > 0)) || {
+  echo "No FASTQ files found in $FASTQ_DIR" >&2
+  exit 1
+}
 
 fastqc -t "$THREADS" -o "$FASTQC_DIR" "${FILES[@]}"
 
