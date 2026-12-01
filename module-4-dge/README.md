@@ -1,20 +1,20 @@
 # Module 4: Differential Gene Expression
 
-RNA-seq workflow from raw reads to differentially expressed genes. The scripts in `scripts/` are generic SLURM jobs: they take paths as arguments, so they work on any dataset.
+RNA-seq workflow from raw reads to differentially expressed genes. The scripts in `scripts/` take paths as arguments, so they work on any dataset. The shell scripts are SLURM jobs; the R scripts run with `Rscript` anywhere DESeq2 is installed.
 
 ## Progress
 
-- [x] 1. Accessing the required data, in this case from the GEO database
-- [x] 2. Assessing the quality of the fastq files
-- [x] 3. Indexing the genome
-- [x] 4. Aligning the reads
-- [x] 5. Generating a counts table
-- [ ] 6. Generating a metadata table, and DESeq2 object
-- [ ] 7. Generating a PCA plot
-- [ ] 8. Performing DGE analysis on the DESeq2 object
-- [ ] 9. Adjusting the p-value to narrow down the hits
-- [ ] 10. Assigning gene symbols to Ensembl gene IDs
-- [ ] 11. Generating a heatmap and saving it
+- [x] 1. Accessing the required data, in this case from the GEO database (`s1_prefetch_dump.sh`)
+- [x] 2. Assessing the quality of the fastq files (`s2_quality_report.sh`)
+- [x] 3. Indexing the genome (manual `STAR` command)
+- [x] 4. Aligning the reads (`s3_star_align.sh`)
+- [x] 5. Generating a counts table (`s4_create_counts.sh`)
+- [x] 6. Generating a metadata table, and DESeq2 object (metadata by hand; DESeq2 object in `s5`/`s6`)
+- [x] 7. Generating a PCA plot (`s5_pca_plot.R`)
+- [x] 8. Performing DGE analysis on the DESeq2 object (`s6_dge_heatmap.R`)
+- [x] 9. Adjusting the p-value to narrow down the hits (`s6_dge_heatmap.R`, `--padj`)
+- [x] 10. Assigning gene symbols to Ensembl gene IDs (`s6_dge_heatmap.R`, `--orgdb`)
+- [x] 11. Generating a heatmap and saving it (`s6_dge_heatmap.R`)
 
 ## Usage
 
@@ -66,7 +66,7 @@ sbatch scripts/s3_star_align.sh SAMPLE_SHEET [GENOME_DIR] [FASTQ_DIR] [OUT_DIR]
 
 `SAMPLE_SHEET` is tab-separated with no header, one sample per line: `sample_name<TAB>run1,run2,...`. Runs listed for a sample are merged into one alignment. Lines starting with `#` are ignored. See `scripts/samples.example.tsv`.
 
-Paired-end or single-end is detected per sample from whether `<run>_2.fastq` exists. Set `CONDA_ENV` or `STAR_RAM` to override the environment or the BAM-sorting memory.
+Each run is read as paired-end (`<run>_1.fastq` + `<run>_2.fastq`) or single-end (`<run>.fastq`, or `<run>_1.fastq` alone), matching what step 1 writes. All runs of one sample must be the same type, since STAR can't mix them in one alignment. Set `CONDA_ENV` or `STAR_RAM` to override the environment or the BAM-sorting memory.
 
 ### 5. Counts table: `s4_create_counts.sh`
 
@@ -88,3 +88,46 @@ sbatch scripts/s4_create_counts.sh ANNOTATION_GTF [BAM_DIR] [OUTPUT]
 Pass the same GTF used to build the index in step 3. Example with overrides: `PAIRED=0 sbatch scripts/s4_create_counts.sh annotation.gtf`.
 
 `counts.txt` is large and gitignored.
+
+### 6. Metadata table
+
+The R scripts need a `.csv` (or tab-separated) table with one row per sample. The sample column is named `sample` (otherwise the first column is used), and its values must match the sample names from the step 4 sample sheet. Other columns are sample variables:
+
+```csv
+sample,condition,type
+untreated3,untreated,paired-end
+treated1,treated,single-end
+```
+
+Counts columns missing from the metadata are ignored, so leaving out rows analyzes a subset.
+
+### 7. PCA plot: `s5_pca_plot.R`
+
+Filters low-count genes, applies a blind variance-stabilizing transformation, and plots PC1 vs PC2.
+
+```bash
+Rscript scripts/s5_pca_plot.R --counts counts.txt --metadata metadata.csv \
+  [--color-by COL] [--shape-by COL] [--out pca.png] [--min-count 10] [--ntop 500] [--labels true]
+```
+
+- `--counts` takes `counts.txt` from step 5 directly, or a `.csv`/`.tsv` with gene IDs in column 1.
+- `--color-by` defaults to the first metadata variable. `--ntop` sets how many of the most variable genes are used.
+- Writes `pca.png` and `pca.csv` (PC coordinates per sample).
+
+### 8–11. DGE and heatmap: `s6_dge_heatmap.R`
+
+Runs DESeq2, filters hits by adjusted p-value and fold change, optionally maps gene IDs to symbols, and draws a heatmap of the top hits.
+
+```bash
+Rscript scripts/s6_dge_heatmap.R --counts counts.txt --metadata metadata.csv \
+  --condition condition --treatment treated --reference untreated \
+  [--covariates type] [--orgdb org.Dm.eg.db --key-type FLYBASE] \
+  [--padj 0.05] [--lfc 0] [--top 50] [--min-count 10] [--outdir dge_results]
+```
+
+- `--condition` is the metadata column to test. Fold changes are `--treatment` relative to `--reference`.
+- `--covariates` (comma-separated) are adjusted for: the design becomes `~ covariates + condition`.
+- `--orgdb` and `--key-type` add a `symbol` column. Use `--key-type ENSEMBL` (the default) for Ensembl IDs.
+- Writes `all_results.csv`, `significant_results.csv`, `normalized_counts.csv`, and `deg_heatmap.png` (row z-scores of the top `--top` hits; skipped if fewer than 2 are significant) to `--outdir`.
+
+Both R scripts print their full option list with `--help`. They load helpers from `scripts/dge_common.R`, which must sit in the same directory and is not run directly.
