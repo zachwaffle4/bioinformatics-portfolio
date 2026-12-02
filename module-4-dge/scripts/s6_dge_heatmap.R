@@ -25,7 +25,12 @@ Options:
   --padj         Adjusted p-value cutoff                 (default: 0.05)
   --lfc          Minimum |log2 fold change| for hits     (default: 0)
   --top          Number of hits shown in the heatmap     (default: 50)
-  --min-count    Drop genes with total count below this  (default: 10)
+  --heatmap-sig-only
+                 true: heatmap shows only significant hits (may be fewer than
+                 --top). false: heatmap shows the --top genes with the lowest
+                 padj even if some miss the cutoff; the title says how many
+                 pass it. significant_results.csv is unaffected (default: true)
+  --min-count   Drop genes with total count below this  (default: 10)
   --outdir       Output directory                        (default: dge_results)
 
 Outputs (in --outdir): all_results.csv, significant_results.csv, deg_heatmap.png,
@@ -40,8 +45,8 @@ source(file.path((function() {
 opts <- parse_args(
   defaults = list(counts = NA, metadata = NA, condition = NA, treatment = NA,
                   reference = NA, covariates = NA, orgdb = NA, `key-type` = "ENSEMBL",
-                  padj = "0.05", lfc = "0", top = "50", `min-count` = "10",
-                  outdir = "dge_results"),
+                  padj = "0.05", lfc = "0", top = "50", `heatmap-sig-only` = "true",
+                  `min-count` = "10", outdir = "dge_results"),
   required = c("counts", "metadata", "condition", "treatment", "reference"),
   usage = usage
 )
@@ -113,13 +118,21 @@ message(nrow(sigs), " significant genes (padj < ", padj_cut, ", |log2FC| >= ", l
 norm_counts <- counts(dds, normalized = TRUE)
 write.csv(norm_counts, file.path(opts$outdir, "normalized_counts.csv"))
 
-if (nrow(sigs) < 2) {
-  message("Fewer than 2 significant genes; skipping heatmap.")
+# Genes eligible for the heatmap: significant hits only, or every tested gene
+# ranked by adjusted p-value when --heatmap-sig-only is false
+sig_only <- as_flag(opts[["heatmap-sig-only"]])
+pool <- if (sig_only) sigs else {
+  tested <- res_df[!is.na(res_df$padj), ]
+  tested[order(tested$padj), ]
+}
+
+if (nrow(pool) < 2) {
+  message("Fewer than 2 genes to plot; skipping heatmap.")
   quit(status = 0)
 }
 
-# Heatmap of the top hits (row-wise z-scores of normalized counts)
-top <- head(sigs, top_n)
+# Heatmap of the top genes (row-wise z-scores of normalized counts)
+top <- head(pool, top_n)
 mat <- norm_counts[top$gene_id, , drop = FALSE]
 mat <- mat[apply(mat, 1, sd) > 0, , drop = FALSE]   # constant rows cannot be z-scored
 mat_z <- t(apply(mat, 1, scale))
@@ -138,7 +151,12 @@ hmap <- Heatmap(
   cluster_columns = TRUE,
   row_labels = labels,
   row_names_gp = grid::gpar(fontsize = 8),
-  column_title = paste0("Top ", nrow(mat_z), " DEGs: ", opts$treatment, " vs ", opts$reference)
+  column_title = if (sig_only) {
+    paste0("Top ", nrow(mat_z), " DEGs: ", opts$treatment, " vs ", opts$reference)
+  } else {
+    paste0("Top ", nrow(mat_z), " genes by padj: ", opts$treatment, " vs ", opts$reference,
+           "\n(", sum(rownames(mat_z) %in% sigs$gene_id), " with padj < ", padj_cut, ")")
+  }
 )
 
 png(file.path(opts$outdir, "deg_heatmap.png"),

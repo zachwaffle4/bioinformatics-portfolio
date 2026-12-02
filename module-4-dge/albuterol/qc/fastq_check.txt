@@ -1,0 +1,8 @@
+ok   SRR1039508: 22935521 pairs + 0 single-mate reads = 22935521 spots
+ok   SRR1039510: 22852619 pairs + 0 single-mate reads = 22852619 spots
+ok   SRR1039512: 28136282 pairs + 0 single-mate reads = 28136282 spots
+ok   SRR1039514: 40021727 pairs + 0 single-mate reads = 40021727 spots
+ok   SRR1039516: 27298970 pairs + 2744054 single-mate reads = 30043024 spots
+ok   SRR1039518: 30441200 pairs + 0 single-mate reads = 30441200 spots
+ok   SRR1039520: 21275888 pairs + 13299398 single-mate reads = 34575286 spots
+ok   SRR1039522: 28133499 pairs + 273313 single-mate reads = 28406812 spots

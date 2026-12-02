@@ -1,0 +1,15 @@
+Status	aligned_output/N61311_untreated_Aligned.sortedByCoord.out.bam	aligned_output/N61311_dex_Aligned.sortedByCoord.out.bam	aligned_output/N052611_untreated_Aligned.sortedByCoord.out.bam	aligned_output/N052611_dex_Aligned.sortedByCoord.out.bam	aligned_output/N080611_untreated_Aligned.sortedByCoord.out.bam	aligned_output/N080611_dex_Aligned.sortedByCoord.out.bam	aligned_output/N061011_untreated_Aligned.sortedByCoord.out.bam	aligned_output/N061011_dex_Aligned.sortedByCoord.out.bam
+Assigned	18819744	17259271	23496542	14146305	22539054	28731817	17695244	19716222
+Unassigned_Unmapped	0	0	0	0	0	0	0	0
+Unassigned_Read_Type	0	0	0	0	0	0	0	0
+Unassigned_Singleton	0	0	0	0	0	0	0	0
+Unassigned_MappingQuality	0	0	0	0	0	0	0	0
+Unassigned_Chimera	0	0	0	0	0	0	0	0
+Unassigned_FragmentLength	0	0	0	0	0	0	0	0
+Unassigned_Duplicate	0	0	0	0	0	0	0	0
+Unassigned_MultiMapping	2923616	2313939	2971101	1685277	3076032	3495063	2200930	2610623
+Unassigned_Secondary	0	0	0	0	0	0	0	0
+Unassigned_NonSplit	0	0	0	0	0	0	0	0
+Unassigned_NoFeatures	824786	741582	1064484	540885	1084698	1307091	828261	778380
+Unassigned_Overlapping_Length	0	0	0	0	0	0	0	0
+Unassigned_Ambiguity	1748136	1541521	2014271	1169481	2024722	2423174	1527963	1604000

@@ -1,0 +1,106 @@
+[2026-12-01 18:56:13,825] root                                               [DEBUG  ]  Logging to file: /tmp/tmptmvesmxy/multiqc.log
+[2026-12-01 18:56:13,840] multiqc.core.update_config                         [DEBUG  ]  This is MultiQC v1.35
+[2026-12-01 18:56:13,840] multiqc.core.update_config                         [DEBUG  ]  Running Python 3.15.2 | packaged by conda-forge | (main, Oct 26 2026, 11:39:52) [GCC 15.3.0]
+[2026-12-01 18:56:13,841] multiqc.core.update_config                         [INFO   ]  Report title: GSE52778 albuterol vs untreated
+[2026-12-01 18:56:13,852] urllib3.connectionpool                             [DEBUG  ]  Starting new HTTPS connection (1): api.multiqc.info:443
+[2026-12-01 18:56:15,880] multiqc.core.version_check                         [DEBUG  ]  Timed out after waiting for 2s for multiqc.info to check latest version: HTTPSConnectionPool(host='api.multiqc.info', port=443): Max retries exceeded with url: /version?version_multiqc=1.35&version_python=3.15.2&operating_system=Linux&is_docker=False&is_singularity=False&is_conda=True&is_uv=False&is_ci=False&is_notebook=False&ai_summary=False&ai_summary_full=False&ai_provider=seqera (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.multiqc.info', port=443) at 0x145696520ad0>, 'Connection to api.multiqc.info timed out. (connect timeout=1.0)'))
+[2026-12-01 18:56:15,880] multiqc.multiqc                                    [DEBUG  ]  Working dir : /scratch/harel.z/airway
+[2026-12-01 18:56:15,881] multiqc.multiqc                                    [DEBUG  ]  Template    : default
+[2026-12-01 18:56:15,915] multiqc.multiqc                                    [DEBUG  ]  Command used: /courses/BIOL2406.202710/shared/multiqc_env/bin/multiqc --force --file-list mqc_alb.list -o /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc -n multiqc_report.html --title GSE52778 albuterol vs untreated
+[2026-12-01 18:56:15,990] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039508_1_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039508_2_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039510_1_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039510_2_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039512_1_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039512_2_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039514_1_fastqc.zip
+[2026-12-01 18:56:15,991] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039514_2_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039516_1_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039516_2_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039516_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039518_1_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039518_2_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039520_1_fastqc.zip
+[2026-12-01 18:56:15,992] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039520_2_fastqc.zip
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039520_fastqc.zip
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039522_1_fastqc.zip
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039522_2_fastqc.zip
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /scratch/harel.z/airway/fastqc_reports/SRR1039522_fastqc.zip
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/counts.txt.summary
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N052611_alb_Log.final.out
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N052611_untreated_Log.final.out
+[2026-12-01 18:56:15,993] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N061011_alb_Log.final.out
+[2026-12-01 18:56:15,994] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N061011_untreated_Log.final.out
+[2026-12-01 18:56:15,994] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N080611_alb_Log.final.out
+[2026-12-01 18:56:15,994] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N080611_untreated_Log.final.out
+[2026-12-01 18:56:15,994] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N61311_alb_Log.final.out
+[2026-12-01 18:56:15,994] multiqc.core.file_search                           [INFO   ]  Search path: /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/star_logs/N61311_untreated_Log.final.out
+[2026-12-01 18:56:15,996] multiqc.core.file_search                           [DEBUG  ]  Analysing modules: bases2fastq, cellranger_arc, cells2stats, deacon, hicstuff, hifi_trimmer, methurator, ribotish, ribowaltz, riker, seqkit, sompy, xenium, custom_content, ccs, ngsderive, purple, conpair, isoseq, lima, peddy, percolator, haplocheck, somalier, methylqa, mosdepth, phantompeakqualtools, qualimap, bamdst, preseq, hifiasm, quast, qorts, rna_seqc, rockhopper, rsem, rseqc, busco, checkm, bustools, goleft_indexcov, gffcompare, disambiguate, supernova, deeptools, sargasso, verifybamid, mirtrace, happy, mirtop, glimpse, gopeaks, homer, hops, macs2, theta2, snpeff, gatk, htseq, bcftools, featurecounts, fgbio, dragen, dragen_fastqc, dedup, pbmarkdup, damageprofiler, mapdamage, biobambam2, jcvi, mtnucratio, picard, vep, bakta, prokka, checkm2, qc3C, nanoq, nanostat, samblaster, samtools, bamtools, sambamba, ngsbits, pairtools, sexdeterrmine, seqera_cli, eigenstratdatabasetools, jellyfish, vcftools, longranger, stacks, varscan2, snippy, umicollapse, umitools, truvari, megahit, sincei, ganon, gtdbtk, bbmap, bismark, biscuit, diamond, hicexplorer, hicup, hicpro, salmon, kallisto, slamdunk, star, hisat2, tophat, bowtie2, bowtie1, hostile, cellranger, checkatlas, snpsplit, odgi, vg, pangolin, nextclade, freyja, humid, kat, leehom, librarian, nonpareil, adapterremoval, bbduk, clipandmerge, cutadapt, trim_galore, flexbar, sourmash, kaiju, kraken, malt, motus, trimmomatic, sickle, skewer, sortmerna, biobloomtools, seqfu, fastq_screen, fastqe, afterqc, fastp, fastqc, sequali, filtlong, prinseqplusplus, pychopper, porechop, pycoqc, minionqc, anglerfish, multivcfanalyzer, clusterflow, checkqc, bcl2fastq, bclconvert, interop, ivar, flash, seqyclean, optitype, whatshap, spaceranger, xenome, xengsort, metaphlan, sylphtax, seqwho, telseq, ataqv, mgikit, mosaicatcher, software_versions
+[2026-12-01 18:56:15,997] multiqc.core.file_search                           [DEBUG  ]  Search keys: adapterremoval, afterqc, anglerfish, ataqv, bakta, bamdst, bamtools, bases2fastq, bbduk, bbmap, bcftools, bcl2fastq, bclconvert, biobambam2, biobloomtools, biscuit, bismark, bowtie1, bowtie2, busco, bustools, ccs, cellranger, cellranger_arc, cells2stats, checkatlas, checkm, checkm2, checkqc, clipandmerge, clusterflow, conpair, custom_content, cutadapt, damageprofiler, deacon, dedup, deeptools, diamond, disambiguate, dragen, dragen_fastqc, eigenstratdatabasetools, fastp, fastq_screen, fastqc, fastqe, featurecounts, fgbio, filtlong, flash, flexbar, freyja, ganon, gatk, gffcompare, glimpse, goleft_indexcov, gopeaks, gtdbtk, haplocheck, happy, hicexplorer, hicpro, hicstuff, hicup, hifi_trimmer, hifiasm, hisat2, homer, hops, hostile, htseq, humid, interop, isoseq, ivar, jcvi, jellyfish, kaiju, kallisto, kat, kraken, leehom, librarian, lima, longranger, macs2, malt, mapdamage, megahit, metaphlan, methurator, methylqa, mgikit, minionqc, mirtop, mirtrace, mosaicatcher, mosdepth, motus, mtnucratio, multiqc_data, multivcfanalyzer, nanoq, nanostat, nextclade, ngsbits, ngsderive, nonpareil, odgi, optitype, pairtools, pangolin, pbmarkdup, peddy, percolator, phantompeakqualtools, picard, porechop, preseq, prinseqplusplus, prokka, purple, pychopper, pycoqc, qc3C, qorts, qualimap, quast, ribotish, ribowaltz, riker, rna_seqc, rockhopper, rsem, rseqc, salmon, sambamba, samblaster, samtools, sargasso, seqera_cli, seqfu, seqkit, sequali, seqwho, seqyclean, sexdeterrmine, sickle, sincei, skewer, slamdunk, snippy, snpeff, snpsplit, software_versions, somalier, sompy, sortmerna, sourmash, spaceranger, stacks, star, supernova, sylphtax, telseq, theta2, tophat, trim_galore, trimmomatic, truvari, umicollapse, umitools, varscan2, vcftools, vep, verifybamid, vg, whatshap, xengsort, xenium, xenome
+[2026-12-01 18:56:16,172] multiqc.report                                     [DEBUG  ]  Summary of files that were skipped by the search: |skipped_module_specific_max_filesize: 1|
+[2026-12-01 18:56:16,176] multiqc.core.exec_modules                          [DEBUG  ]  Running module: custom_content
+[2026-12-01 18:56:16,183] multiqc.core.exec_modules                          [DEBUG  ]  No samples found: custom_content
+[2026-12-01 18:56:16,183] multiqc.core.exec_modules                          [DEBUG  ]  Running module: featurecounts
+[2026-12-01 18:56:16,228] multiqc.modules.featurecounts.featurecounts        [INFO   ]  Found 8 reports
+[2026-12-01 18:56:16,229] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_featurecounts.txt
+[2026-12-01 18:56:16,229] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_featurecounts.json
+[2026-12-01 18:56:16,682] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for featureCounts_assignment_plot: found old_data = False
+[2026-12-01 18:56:16,682] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for featureCounts_assignment_plot: no old data or empty, using new data only
+[2026-12-01 18:56:16,990] multiqc.core.exec_modules                          [DEBUG  ]  Running module: star
+[2026-12-01 18:56:17,068] multiqc.modules.star.star                          [INFO   ]  Found 8 reports
+[2026-12-01 18:56:17,069] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_star.txt
+[2026-12-01 18:56:17,070] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_star.json
+[2026-12-01 18:56:17,076] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for star_summary_table: found old_data = False
+[2026-12-01 18:56:17,077] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for star_summary_table: no old data or empty, using new data only
+[2026-12-01 18:56:17,107] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for star_alignment_plot: found old_data = False
+[2026-12-01 18:56:17,108] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for star_alignment_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,124] multiqc.core.exec_modules                          [DEBUG  ]  Running module: fastqc
+[2026-12-01 18:56:17,786] multiqc.modules.fastqc.fastqc                      [INFO   ]  Found 19 reports
+[2026-12-01 18:56:17,789] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_sequence_counts_plot: found old_data = False
+[2026-12-01 18:56:17,802] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_sequence_counts_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,832] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_base_sequence_quality_plot: found old_data = False
+[2026-12-01 18:56:17,832] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_base_sequence_quality_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,860] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_sequence_quality_scores_plot: found old_data = False
+[2026-12-01 18:56:17,860] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_sequence_quality_scores_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,913] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_sequence_gc_content_plot: found old_data = False
+[2026-12-01 18:56:17,913] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_sequence_gc_content_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,940] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_base_n_content_plot: found old_data = False
+[2026-12-01 18:56:17,940] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_per_base_n_content_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,956] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_sequence_duplication_levels_plot: found old_data = False
+[2026-12-01 18:56:17,956] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_sequence_duplication_levels_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,968] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_top_overrepresented_sequences_table: found old_data = False
+[2026-12-01 18:56:17,968] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_top_overrepresented_sequences_table: no old data or empty, using new data only
+[2026-12-01 18:56:17,988] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_adapter_content_plot: found old_data = False
+[2026-12-01 18:56:17,988] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc_adapter_content_plot: no old data or empty, using new data only
+[2026-12-01 18:56:17,999] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc-status-check-heatmap: found old_data = False
+[2026-12-01 18:56:17,999] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for fastqc-status-check-heatmap: no old data or empty, using new data only
+[2026-12-01 18:56:18,014] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_fastqc.txt
+[2026-12-01 18:56:18,015] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_fastqc.json
+[2026-12-01 18:56:18,016] multiqc.base_module                                [DEBUG  ]  fastqc: deleting attribute self.order_of_duplication_levels
+[2026-12-01 18:56:18,017] multiqc.base_module                                [DEBUG  ]  fastqc: deleting attribute self.status_colours
+[2026-12-01 18:56:18,017] multiqc.core.software_versions                     [DEBUG  ]  Reading software versions from config.software_versions
+[2026-12-01 18:56:18,038] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_software_versions.txt
+[2026-12-01 18:56:18,038] multiqc.core.write_results                         [DEBUG  ]  Rendering plots
+[2026-12-01 18:56:18,171] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for general_stats_table: found old_data = False
+[2026-12-01 18:56:18,171] multiqc.plots.plot                                 [DEBUG  ]  merge_with_previous for general_stats_table: no old data or empty, using new data only
+[2026-12-01 18:56:18,216] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_general_stats.txt
+[2026-12-01 18:56:18,217] multiqc.report                                     [DEBUG  ]  Wrote data file multiqc_general_stats.json
+[2026-12-01 18:56:18,236] multiqc.core.ai                                    [DEBUG  ]  Saved AI prompt to multiqc_data/llms-full.txt
+[2026-12-01 18:56:18,252] multiqc.core.write_results                         [DEBUG  ]  Exporting plot data to files
+[2026-12-01 18:56:18,253] multiqc.report                                     [DEBUG  ]  Wrote data file featureCounts_assignment_plot.txt
+[2026-12-01 18:56:18,253] multiqc.report                                     [DEBUG  ]  Wrote data file star_summary_table.txt
+[2026-12-01 18:56:18,254] multiqc.report                                     [DEBUG  ]  Wrote data file star_alignment_plot.txt
+[2026-12-01 18:56:18,254] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_sequence_counts_plot.txt
+[2026-12-01 18:56:18,257] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_per_base_sequence_quality_plot.txt
+[2026-12-01 18:56:18,258] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_per_sequence_quality_scores_plot.txt
+[2026-12-01 18:56:18,263] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_per_sequence_gc_content_plot_Percentages.txt
+[2026-12-01 18:56:18,266] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_per_sequence_gc_content_plot_Counts.txt
+[2026-12-01 18:56:18,268] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_per_base_n_content_plot.txt
+[2026-12-01 18:56:18,269] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_sequence_duplication_levels_plot.txt
+[2026-12-01 18:56:18,270] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_top_overrepresented_sequences_table.txt
+[2026-12-01 18:56:18,272] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc_adapter_content_plot.txt
+[2026-12-01 18:56:18,273] multiqc.report                                     [DEBUG  ]  Wrote data file fastqc-status-check-heatmap.txt
+[2026-12-01 18:56:18,273] multiqc.core.write_results                         [DEBUG  ]  Moving data file from '/tmp/tmptmvesmxy/multiqc_data' to '/courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/multiqc_report_data'
+[2026-12-01 18:56:26,447] multiqc.core.write_results                         [INFO   ]  Data        : /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/multiqc_report_data
+[2026-12-01 18:56:27,021] multiqc.core.write_results                         [DEBUG  ]  Compressing plot data
+[2026-12-01 18:56:27,991] multiqc.core.write_results                         [INFO   ]  Report      : /courses/BIOL2406.202710/students/harel.z/bioinformatics-portfolio/module-4-dge/albuterol/qc/multiqc_report.html

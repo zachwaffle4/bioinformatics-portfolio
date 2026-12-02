@@ -2,9 +2,18 @@
 
 RNA-seq workflow from raw reads to differentially expressed genes. The scripts in `scripts/` take paths as arguments, so they work on any dataset. The shell scripts are SLURM jobs; the R scripts run with `Rscript` anywhere DESeq2 is installed.
 
+## Analyses
+
+Both use GEO series [GSE52778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778) (human airway smooth muscle cells from four donor cell lines, Himes et al. 2014). Each folder is self-contained: its inputs, QC, counts and results.
+
+| Folder | Comparison | Significant genes (padj < 0.05) |
+|---|---|---|
+| [`dexamethasone/`](dexamethasone/README.md) | dexamethasone vs untreated | 4,065 |
+| [`albuterol/`](albuterol/README.md) | albuterol vs untreated | 17 |
+
 ## Progress
 
-- [x] 1. Accessing the required data, in this case from the GEO database (`s1_prefetch_dump.sh`)
+- [x] 1. Accessing the required data, in this case from the GEO database (`s1_prefetch_dump.sh`, verified with `s1b_check_fastq.sh`)
 - [x] 2. Assessing the quality of the fastq files (`s2_quality_report.sh`)
 - [x] 3. Indexing the genome (manual `STAR` command)
 - [x] 4. Aligning the reads (`s3_star_align.sh`)
@@ -31,6 +40,7 @@ sbatch scripts/s1_prefetch_dump.sh [ACCESSIONS_FILE] [SRA_DIR] [FASTQ_DIR]
 
 - `ACCESSIONS_FILE` has one run accession (SRR/ERR/DRR) per line. For a GEO series, get the run list from the SRA Run Selector.
 - Paired-end runs produce `<run>_1.fastq` and `<run>_2.fastq`. Single-end runs produce `<run>.fastq`.
+- Some paired-end runs also contain spots where only one mate has sequence. `fasterq-dump --split-3` writes those to `<run>.fastq` beside the pair files. Step 4 aligns the pairs only.
 
 ### 2. Quality control: `s2_quality_report.sh`
 
@@ -68,6 +78,8 @@ sbatch scripts/s3_star_align.sh SAMPLE_SHEET [GENOME_DIR] [FASTQ_DIR] [OUT_DIR]
 
 Each run is read as paired-end (`<run>_1.fastq` + `<run>_2.fastq`) or single-end (`<run>.fastq`, or `<run>_1.fastq` alone), matching what step 1 writes. All runs of one sample must be the same type, since STAR can't mix them in one alignment. Set `CONDA_ENV` or `STAR_RAM` to override the environment or the BAM-sorting memory.
 
+The default `--mem=32G` suits small genomes such as *Drosophila*. A human index needs about 30 GB on its own, plus `STAR_RAM` for sorting, so request more at submission: `sbatch --mem=80G scripts/s3_star_align.sh ...`.
+
 ### 5. Counts table: `s4_create_counts.sh`
 
 Runs `featureCounts` over all BAMs to build one gene-by-sample counts table.
@@ -85,9 +97,9 @@ sbatch scripts/s4_create_counts.sh ANNOTATION_GTF [BAM_DIR] [OUTPUT]
 | `FC_ATTR` | `gene_id` | attribute used to group features |
 | `CONDA_ENV` | course env | environment containing `featureCounts` |
 
-Pass the same GTF used to build the index in step 3. Example with overrides: `PAIRED=0 sbatch scripts/s4_create_counts.sh annotation.gtf`.
+Pass the same GTF used to build the index in step 3. Its chromosome names must match the genome FASTA: an Ensembl FASTA (`1`, `2`, ...) needs an Ensembl GTF, not a GENCODE one (`chr1`, `chr2`, ...). Example with overrides: `PAIRED=0 sbatch scripts/s4_create_counts.sh annotation.gtf`.
 
-`counts.txt` is large and gitignored.
+`counts.txt` can be large. The R scripts read it gzipped (`counts.txt.gz`) as well, which is how the analysis folders store it.
 
 ### 6. Metadata table
 
@@ -122,12 +134,26 @@ Runs DESeq2, filters hits by adjusted p-value and fold change, optionally maps g
 Rscript scripts/s6_dge_heatmap.R --counts counts.txt --metadata metadata.csv \
   --condition condition --treatment treated --reference untreated \
   [--covariates type] [--orgdb org.Dm.eg.db --key-type FLYBASE] \
-  [--padj 0.05] [--lfc 0] [--top 50] [--min-count 10] [--outdir dge_results]
+  [--padj 0.05] [--lfc 0] [--top 50] [--heatmap-sig-only true] [--min-count 10] [--outdir dge_results]
 ```
 
 - `--condition` is the metadata column to test. Fold changes are `--treatment` relative to `--reference`.
 - `--covariates` (comma-separated) are adjusted for: the design becomes `~ covariates + condition`.
 - `--orgdb` and `--key-type` add a `symbol` column. Use `--key-type ENSEMBL` (the default) for Ensembl IDs.
 - Writes `all_results.csv`, `significant_results.csv`, `normalized_counts.csv`, and `deg_heatmap.png` (row z-scores of the top `--top` hits; skipped if fewer than 2 are significant) to `--outdir`.
+- `--heatmap-sig-only false` plots the `--top` genes with the lowest adjusted p-value even when fewer than `--top` pass the cutoff. The heatmap title then says how many are significant. `significant_results.csv` is the same either way.
+- Genes with no symbol in the org database keep their gene ID as the heatmap label.
 
 Both R scripts print their full option list with `--help`. They load helpers from `scripts/dge_common.R`, which must sit in the same directory and is not run directly.
+
+### Running the R steps on Explorer: `rstudio_rscript.sh`
+
+The cluster's `R` module doesn't have DESeq2, while OnDemand RStudio runs R 4.5 from a container with the packages installed in your home library. This wrapper runs an R step as a SLURM job inside that same container:
+
+```bash
+sbatch scripts/rstudio_rscript.sh scripts/s6_dge_heatmap.R --counts counts.txt ...
+```
+
+The container sees only `$HOME`, `/tmp` and the working directory by default. The wrapper also mounts the folder above `scripts/`, which is this module. For inputs an:ywhere else, set `APPTAINER_BIND`, for example `APPTAINER_BIND=/scratch/$USER`.
+
+Special thanks to Claude for helping me with dge_common.R (specifically when it came to the cli arguments) and also diagnosing the Rscript problem and writing rstudio_rscript.sh; I wrote the R scripts using my local IDE (IntelliJ IDEA with the R plugin) so it was pretty confusing when they did not work on the cluster.
