@@ -28,6 +28,10 @@ Assignment 2: /module-2-explore
 
 Assignment 3: /module-3-rstudio
 
+Assignment 4: /module-4-dge
+
+Assignment 5: /module-5-phylo
+
 ### Misc
 
 The /r-misc directory contains various R scripts and their required files for in-class work that is not part of the main assignment modules.
