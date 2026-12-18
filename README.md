@@ -32,6 +32,8 @@ Assignment 4: /module-4-dge
 
 Assignment 5: /module-5-phylo
 
+Final Take-Home Exam: /final-broad-interview
+
 ### Misc
 
 The /r-misc directory contains various R scripts and their required files for in-class work that is not part of the main assignment modules.

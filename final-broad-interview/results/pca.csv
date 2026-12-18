@@ -1,0 +1,8 @@
+"PC1","PC2","group","name","condition","type","number.of.lanes","total.number.of.reads","exon.counts","sizeFactor"
+-8.39195933467962,10.7635452459191,"treated:single-read","treated1","treated","single-read",5,"35158667",15679615,1.63550136127051
+-11.3145851791594,-2.67660867553797,"treated:paired-end","treated2","treated","paired-end",2,"12242535 (x2)",15620018,0.76121585452655
+-11.3472607587412,-4.76821334181622,"treated:paired-end","treated3","treated","paired-end",2,"12443664 (x2)",12733865,0.832660343815912
+9.11892633326857,6.6981087654219,"untreated:single-read","untreated1","untreated","single-read",2,"17812866",14924838,1.13833757817738
+8.9218453790234,4.17382996851051,"untreated:single-read","untreated2","untreated","single-read",6,"34284521",20764558,1.79354063801607
+6.5867072531865,-7.40514854481049,"untreated:paired-end","untreated3","untreated","paired-end",2,"10542625 (x2)",10283129,0.649482803250863
+6.42632630710179,-6.78551341768685,"untreated:paired-end","untreated4","untreated","paired-end",2,"12214974 (x2)",11653031,0.751600467084599
